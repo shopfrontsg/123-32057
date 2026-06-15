@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>123 | ShopFront SG</title>
+  <meta name="description" content="Welcome to 123 — your trusted local shop. Visit us at 湖南省长沙市雨花区.">
+  <meta property="og:title" content="123">
+  <meta property="og:description" content="Welcome to 123 — your trusted local shop in the neighbourhood.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #2a9d8f;
+      --primary-dark: #1f7a6e;
+      --primary-light: #e8f5f4;
+      --accent: #e9c46a;
+      --dark: #264653;
+      --text: #333333;
+      --text-light: #666666;
+      --bg: #ffffff;
+      --bg-soft: #f7fafa;
+      --border: #e0eeec;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--dark);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: var(--primary-light); color: var(--primary); }
+    @media(max-width:600px) { .nav-links { display: none; } }
+
+    /* SECTIONS */
+    section { padding: 72px 20px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+    .divider {
+      width: 48px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+
+    /* HERO */
+    #hero {
+      padding-top: 120px;
+      padding-bottom: 80px;
+      background: linear-gradient(145deg, #e8f5f4 0%, #f0faf9 50%, #fdfaf3 100%);
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 6px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+    .hero-badge i { color: var(--primary); font-size: 0.8rem; }
+    #hero h1 {
+      font-size: clamp(2.4rem, 8vw, 4rem);
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+    #hero h1 span { color: var(--primary); }
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text-light);
+      max-width: 500px;
+      margin: 0 auto 36px;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    @media(min-width:480px) {
+      .hero-cta-group { flex-direction: row; justify-content: center; }
+    }
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--whatsapp);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 15px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(37,211,102,0.35);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--primary); color: white; }
+
+    /* ABOUT */
+    #about { background: var(--bg); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    @media(min-width:700px) {
+      .about-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+    }
+    .about-visual {
+      background: linear-gradient(135deg, var(--primary-light), #e0f4f1);
+      border-radius: 20px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+    .about-text p {
+      color: var(--text-light);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+
+    /* SERVICES */
+    #services { background: var(--bg-soft); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media(min-width:480px) { .services-grid { grid-template-columns: 1fr 1fr; } }
+    @media(min-width:760px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
+    .service-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(42,157,143,0.12);
+    }
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+    .service-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .service-price {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 12px;
+      border-radius: 20px;
+      align-self: flex-start;
+    }
+
+    /* HOURS */
+    #hours { background: var(--bg); }
+    .hours-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+    }
+    .hours-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      transition: background 0.15s;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row.today { background: var(--primary-light); }
+    .hours-row:hover { background: var(--bg-soft); }
+    .hours-day {
+      font-weight: 700;
+      color: var(--dark);
+      font-size: 0.97rem;
+      min-width: 110px;
+    }
+    .hours-row.today .hours-day { color: var(--primary); }
+    .today-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--primary);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-left: 8px;
+    }
+    .hours-time {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      font-weight: 500;
+      text-align: right;
+    }
+    .hours-closed {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e07878;
+      background: #fef0f0;
+      padding: 3px 12px;
+      border-radius: 20px;
+    }
+    .hours-open-time {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* LOCATION */
+    #location { background: var(--bg-soft); }
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    @media(min-width:680px) { .location-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+    .location-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .location-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .location-item i {
+      width: 38px;
+      height: 38px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .location-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-light);
+      margin-bottom: 3px;
+    }
+    .location-value {
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.4;
+    }
+    .map-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      min-height: 260px;
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 280px;
+      border: none;
+      display: block;
+    }
+
+    /* CONTACT */
+    #contact { background: linear-gradient(145deg, var(--dark), #1a3340); }
+    #contact .section-label { background: rgba(255,255,255,0.1); color: #9ed8d3; }
+    #contact .section-title { color: white; }
+    #contact .divider { background: var(--accent); }
+    .contact-subtext {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 32px;
+      max-width: 480px;
+    }
+    .contact-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 520px;
+    }
+    @media(min-width:480px) { .contact-cards { grid-template-columns: 1fr 1fr; } }
+    .contact-card {
+      border-radius: 16px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .contact-card:hover { transform: translateY(-3px); }
+    .contact-card.whatsapp {
+      background: var(--whatsapp);
+      box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+    }
+    .contact-card.phone {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .contact-card-icon {
+      font-size: 1.4rem;
+      color: white;
+    }
+    .contact-card-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.75);
+    }
+    .contact-card-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111c21;
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .footer-text {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+    }
+    .footer-brand {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* SCROLL TOP */
+    .scroll-top {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1rem;
+      box-shadow: 0 4px 14px rgba(42,157,143,0.4);
+      z-index: 800;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .scroll-top:hover { background: var(--primary-dark); transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="#hero">123</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#hours">Hours</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-badge"><i class="fa-solid fa-store"></i> Local Shop</div>
+      <h1>Welcome to <span>123</span></h1>
+      <p class="hero-tagline">Your friendly neighbourhood shop — quality products and services you can count on, right in your community.</p>
+      <div class="hero-cta-group">
+        <a href="https://wa.me/653636" class="btn-whatsapp" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+        </a>
+        <a href="#services" class="btn-outline">
+          <i class="fa-solid fa-list"></i> Our Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">🏪</div>
+        <div class="about-text">
+          <span class="section-label">About Us</span>
+          <h2 class="section-title">Who We Are</h2>
+          <div class="divider"></div>
+          <p>At 123, we take pride in serving our community with dedication and a personal touch. Our team is committed to providing quality products and reliable service to every customer who walks through our door.</p>
+          <p>We believe in building lasting relationships with the people we serve. Whether you're a first-time visitor or a long-time regular, you'll always be welcomed with warmth and care.</p>
+          <p>Come visit us and experience the difference of a shop that truly values you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title">Our Services</h2>
+      <div class="divider"></div>
+      <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-tag"></i></div>
+            <div class="service-name">丝绸</div>
+            <div class="service-price">$1</div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS -->
+  <section id="hours">
+    <div class="container">
+      <span class="section-label">Opening Hours</span>
+      <h2 class="section-title">When We're Open</h2>
+      <div class="divider"></div>
+      <div class="hours-card">
+
+          <div class="hours-row ">
+            <div class="hours-day">
+              Monday
+              
+            </div>
+            <div class="hours-time">
+              <span class="hours-closed">Closed</span>
+            </div>
+          </div>
+
+          <div class="hours-row ">
+            <div class="hours-day">
+              Tuesday
+              
+            </div>
+            <div class="hours-time">
+              <span class="hours-closed">Closed</span>
+            </div>
+          </div>
+
+          <div class="hours-row ">
+            <div class="hours-day">
+              Wednesday
+              
+            </div>
+            <div class="hours-time">
+              <span class="hours-closed">Closed</span>
+            </div>
+          </div>
+
+          <div class="hours-row ">
+            <div class="hours-day">
+              Thursday
+              
+            </div>
+            <div class="hours-time">
+              <span class="hours-closed">Closed</span>
+            </div>
+          </div>
+
+          <div class="hours-row ">
+            <div class="hours-day">
+              Friday
+              
+            </div>
+            <div class="hours-time">
+              <span class="hours-closed">Closed</span>
+            </div>
+          </div>
+
+          <div class="hours-row ">
+            <div class="hours-day">
+              Saturday
+              
+            </div>
+            <div class="hours-time">
+              <span class="hours-closed">Closed</span>
+            </div>
+          </div>
+
+          <div class="hours-row ">
+            <div class="hours-day">
+              Sunday
+              
+            </div>
+            <div class="hours-time">
+              <span class="hours-closed">Closed</span>
+            </div>
+          </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location">
+    <div class="container">
+      <span class="section-label">Find Us</span>
+      <h2 class="section-title">Our Location</h2>
+      <div class="divider"></div>
+      <div class="location-grid">
+        <div class="location-card">
+          <div class="location-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <div class="location-label">Address</div>
+              <div class="location-value">湖南省长沙市雨花区  Singapore </div>
+            </div>
+          </div>
+          <div class="location-item">
+            <i class="fa-brands fa-whatsapp"></i>
+            <div>
+              <div class="location-label">WhatsApp</div>
+              <div class="location-value">+65 3636</div>
+            </div>
+          </div>
+          <a href="https://wa.me/653636" class="btn-whatsapp" target="_blank" rel="noopener" style="margin-top:6px;">
+            <i class="fa-brands fa-whatsapp"></i> Message Us
+          </a>
+        </div>
+        <div class="map-wrap">
+          <iframe
+            src="https://maps.google.com/maps?q=湖南省长沙市雨花区%20%20Singapore%20&output=embed"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="123 Location Map">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Contact Us</h2>
+      <div class="divider"></div>
+      <p class="contact-subtext">Have a question or want to find out more? Reach out to us via WhatsApp or give us a call — we'd love to hear from you!</p>
+      <div class="contact-cards">
+        <a href="https://wa.me/653636" class="contact-card whatsapp" target="_blank" rel="noopener">
+          <div class="contact-card-icon"><i class="fa-brands fa-whatsapp"></i></div>
+          <div class="contact-card-label">WhatsApp</div>
+          <div class="contact-card-value">Chat Now</div>
+        </a>
+        <a href="tel:+653636" class="contact-card phone">
+          <div class="contact-card-icon"><i class="fa-solid fa-phone"></i></div>
+          <div class="contact-card-label">Phone</div>
+          <div class="contact-card-value">+65 3636</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-text">
+      &copy; 2026 123. All rights reserved.<br>
+      Proudly listed on <span class="footer-brand">ShopFront SG</span>
+    </p>
+  </footer>
+
+  <!-- SCROLL TO TOP -->
+  <a href="#hero" class="scroll-top" title="Back to top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </a>
+
+</body>
+</html>
